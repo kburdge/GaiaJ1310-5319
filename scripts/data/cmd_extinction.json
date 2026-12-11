@@ -1,0 +1,53 @@
+{
+ "A_V": 1.38,
+ "eA_V": 0.1,
+ "law": "F99 R_V=3.1",
+ "spectrum": "OpenWD SdB 50000/5.50/+0.00",
+ "passbands": "Gaia DR4 v3.5",
+ "A_G": 1.3575,
+ "A_BP": 1.5994,
+ "A_RP": 0.8536,
+ "E_BPRP": 0.7458,
+ "A_G_lo": 1.2641,
+ "A_BP_lo": 1.4867,
+ "A_RP_lo": 0.7926,
+ "E_BPRP_lo": 0.6941,
+ "A_G_hi": 1.4501,
+ "A_BP_hi": 1.7117,
+ "A_RP_hi": 0.9146,
+ "E_BPRP_hi": 0.7971,
+ "comparison": {
+  "ZTF J2130+4420": {
+   "EBV": 0.18,
+   "eEBV": 0.02,
+   "A_V": 0.558,
+   "spectrum": "OpenWD SdB 40000/5.50/+0.00",
+   "ref": "Kupfer et al. 2020, ApJ 891, 45 (Green et al. 2019 map, 1.2 kpc)",
+   "A_G": 0.5662,
+   "E_BPRP": 0.309,
+   "A_G_lo": 0.5044,
+   "E_BPRP_lo": 0.2752,
+   "A_G_hi": 0.6276,
+   "E_BPRP_hi": 0.3426,
+   "check_spectrum": "OpenWD SdB 45000/5.50/+0.00",
+   "A_G_check": 0.5663,
+   "E_BPRP_check": 0.3097
+  },
+  "ZTF J2055+4651": {
+   "EBV": 0.559,
+   "eEBV": 0.021,
+   "A_V": 1.7329,
+   "spectrum": "OpenWD SdB 35000/5.50/-0.50",
+   "ref": "Kupfer et al. 2020, ApJL 898, L25 (SED fit, E(44-55))",
+   "A_G": 1.6748,
+   "E_BPRP": 0.9172,
+   "A_G_lo": 1.616,
+   "E_BPRP_lo": 0.8846,
+   "A_G_hi": 1.7333,
+   "E_BPRP_hi": 0.9495,
+   "check_spectrum": "OpenWD SdB 40000/5.50/+0.00",
+   "A_G_check": 1.6794,
+   "E_BPRP_check": 0.9222
+  }
+ }
+}

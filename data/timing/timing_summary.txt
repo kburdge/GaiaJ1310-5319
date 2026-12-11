@@ -1,0 +1,77 @@
+reference ephemeris (oc_all.py algebra): T_ref 2457900.023951431  P_ref 2186.116742159 s
+
+1. Transit-level reproduction (gaia_epochs.csv, diagonal errors scaled per fold, no exposure term) vs oc_timings_all.csv
+   Gaia 2014  O-C   +5.555 (csv   +5.555)  err 16.370 (csv 16.370)  t 2456897.52587 (csv 2456897.52587)
+   Gaia 2015  O-C   -1.964 (csv   -1.964)  err 2.895 (csv 2.895)  t 2457279.54981 (csv 2457279.54979)
+   Gaia 2016  O-C   +5.555 (csv   +5.555)  err 3.480 (csv 3.480)  t 2457542.53660 (csv 2457542.53659)
+   Gaia 2017  O-C   -1.848 (csv   -1.848)  err 2.200 (csv 2.200)  t 2457933.79489 (csv 2457933.79489)
+   Gaia 2018  O-C   -0.813 (csv   -0.813)  err 4.288 (csv 4.288)  t 2458250.39658 (csv 2458250.39658)
+   Gaia 2019  O-C   +0.076 (csv   +0.076)  err 2.361 (csv 2.361)  t 2458676.28133 (csv 2458676.28134)
+   Gaia 2020  O-C -524.489 (csv -524.489)  err 20.372 (csv 20.372)  t 2458855.32097 (csv 2458855.32097)
+   -> O-C and errors identical to oc_timings_all.csv; weighted mid-times agree to <= 1.6e-5 d (irrelevant: O-C changes by < 1e-6 s)
+
+2. DR4 transit-level G errors: median 0.28 % where the light curve changes by < 1.5 % across a transit (N 40), 0.40 % where it changes by > 1.5 % (N 62);
+   Spearman rank correlation of error with |slope|: 0.52.  The delivered transit error grows on the eclipse flanks (it contains the within-transit gradient),
+   which down-weights the timing-sensitive transits; the per-CCD likelihood does not have this problem.
+
+3. Per-CCD data: 843 samples in 100 transits (ccdlib: flags, 5-MAD clip about the transit median, >= 5 per transit); exposure 4.42 s
+   ADOPTED: block covariance (per-CCD white noise x s + common-mode sigma_c per transit, ML on the other years)
+   variant: diagonal errors (sigma_c = 0, s from reduced chi2 = 1, as oc_all.py)
+   variant: block covariance, no 5-MAD clip (flags + >= 5 per transit only; 854 samples)
+   variant: per-CCD samples averaged per transit (weighted), diagonal errors scaled as oc_all.py
+   variant: DR4 transit-level data without the flagged transit (BJD_TDB 2457254.900)
+
+   block bootstrap over transits within each year (400 draws; template, s and sigma_c fixed):
+      Gaia 2015  sd 1.79 s  (Delta chi2 = 1: 2.55 s)
+      Gaia 2016  sd 3.15 s  (Delta chi2 = 1: 2.47 s)
+      Gaia 2017  sd 1.68 s  (Delta chi2 = 1: 1.50 s)
+      Gaia 2018  sd 3.55 s  (Delta chi2 = 1: 4.23 s)
+      Gaia 2019  sd 1.77 s  (Delta chi2 = 1: 1.12 s)
+
+4. Ephemeris fits (TESS, ATLAS unchanged; O-C about the reference ephemeris; T0, P at cycle 51847 from T_ref; scaled errors x sqrt(chi2/dof))
+  [PAPER (transit-level Gaia, oc_timings_all.csv)]
+   Gaia+TESS+ATLAS(+15 s)                       N 14  lin chi2   79.0/12  quad chi2  12.5/11  dchi2  66.5  Pdot -2.96 +- 0.39 e-12 (formal 0.36)  T0 2459211.870986(18)  P 2186.116351(16)  corr +0.13 -0.83 -0.30
+   no TESS (Gaia+ATLAS)                         N 10  lin chi2   62.0/8  quad chi2   9.6/7  dchi2  52.3  Pdot -3.46 +- 0.56 e-12 (formal 0.48)  T0 2459211.871001(24)  P 2186.116340(26)  corr +0.14 -0.76 +0.15
+   all incl. ASAS-SN                            N 24  lin chi2   89.1/22  quad chi2  19.8/21  dchi2  69.3  Pdot -2.99 +- 0.36 e-12 (formal 0.36)  T0 2459211.870987(17)  P 2186.116350(15)  corr +0.13 -0.83 -0.30
+   free ATLAS offset                            N 14  lin chi2   77.6/11  quad chi2  11.7/10  dchi2  65.8  Pdot -3.04 +- 0.41 e-12 (formal 0.37)  T0 2459211.870993(21)  P 2186.116356(18)  corr +0.26 -0.84 -0.36  ATLAS offset -17.0 +- 2.3 s
+   ATLAS as stamped                             N 14  lin chi2  109.0/12  quad chi2  67.5/11  dchi2  41.5  Pdot -2.34 +- 0.90 e-12 (formal 0.36)  T0 2459211.870934(43)  P 2186.116314(38)  corr +0.13 -0.83 -0.30
+  [transit-level Gaia without the flagged transit]
+   Gaia+TESS+ATLAS(+15 s)                       N 14  lin chi2   82.4/12  quad chi2  14.4/11  dchi2  68.0  Pdot -2.88 +- 0.40 e-12 (formal 0.35)  T0 2459211.870986(19)  P 2186.116346(17)  corr +0.19 -0.83 -0.31
+   no TESS (Gaia+ATLAS)                         N 10  lin chi2   64.8/8  quad chi2  11.8/7  dchi2  53.0  Pdot -3.31 +- 0.59 e-12 (formal 0.45)  T0 2459211.870997(24)  P 2186.116336(28)  corr +0.19 -0.74 +0.15
+   all incl. ASAS-SN                            N 24  lin chi2   92.3/22  quad chi2  21.7/21  dchi2  70.7  Pdot -2.91 +- 0.35 e-12 (formal 0.35)  T0 2459211.870987(16)  P 2186.116345(15)  corr +0.19 -0.83 -0.31
+   free ATLAS offset                            N 14  lin chi2   81.3/11  quad chi2  13.7/10  dchi2  67.6  Pdot -2.95 +- 0.42 e-12 (formal 0.36)  T0 2459211.870992(21)  P 2186.116351(18)  corr +0.31 -0.83 -0.36  ATLAS offset -16.9 +- 2.3 s
+   ATLAS as stamped                             N 14  lin chi2  114.7/12  quad chi2  69.8/11  dchi2  44.8  Pdot -2.34 +- 0.88 e-12 (formal 0.35)  T0 2459211.870939(41)  P 2186.116308(37)  corr +0.19 -0.83 -0.31
+  [PER-CCD Gaia, block covariance (ADOPTED)]
+   Gaia+TESS+ATLAS(+15 s)                       N 14  lin chi2  147.8/12  quad chi2  15.2/11  dchi2 132.6  Pdot -3.31 +- 0.34 e-12 (formal 0.29)  T0 2459211.871009(14)  P 2186.116348(15)  corr +0.30 -0.80 -0.28
+   no TESS (Gaia+ATLAS)                         N 10  lin chi2  114.0/8  quad chi2  10.1/7  dchi2 104.0  Pdot -3.72 +- 0.44 e-12 (formal 0.37)  T0 2459211.871017(16)  P 2186.116336(25)  corr +0.32 -0.61 +0.25
+   all incl. ASAS-SN                            N 24  lin chi2  157.6/22  quad chi2  22.4/21  dchi2 135.3  Pdot -3.33 +- 0.29 e-12 (formal 0.29)  T0 2459211.871009(13)  P 2186.116347(13)  corr +0.29 -0.80 -0.28
+   free ATLAS offset                            N 14  lin chi2  147.8/11  quad chi2  13.4/10  dchi2 134.4  Pdot -3.35 +- 0.33 e-12 (formal 0.29)  T0 2459211.871015(15)  P 2186.116356(16)  corr +0.39 -0.79 -0.30  ATLAS offset -18.0 +- 2.2 s
+   ATLAS as stamped                             N 14  lin chi2  195.0/12  quad chi2  80.5/11  dchi2 114.5  Pdot -3.07 +- 0.78 e-12 (formal 0.29)  T0 2459211.870979(33)  P 2186.116312(35)  corr +0.30 -0.80 -0.28
+  [per-CCD Gaia, diagonal errors]
+   Gaia+TESS+ATLAS(+15 s)                       N 14  lin chi2  302.8/12  quad chi2  22.3/11  dchi2 280.4  Pdot -3.44 +- 0.29 e-12 (formal 0.21)  T0 2459211.871017(12)  P 2186.116350(15)  corr +0.35 -0.72 -0.00
+   no TESS (Gaia+ATLAS)                         N 10  lin chi2  198.0/8  quad chi2  16.9/7  dchi2 181.1  Pdot -3.69 +- 0.43 e-12 (formal 0.27)  T0 2459211.871019(15)  P 2186.116338(30)  corr +0.44 -0.35 +0.52
+   all incl. ASAS-SN                            N 24  lin chi2  313.6/22  quad chi2  29.5/21  dchi2 284.1  Pdot -3.45 +- 0.24 e-12 (formal 0.20)  T0 2459211.871017(10)  P 2186.116349(12)  corr +0.35 -0.72 -0.00
+   free ATLAS offset                            N 14  lin chi2  299.0/11  quad chi2  20.0/10  dchi2 279.1  Pdot -3.43 +- 0.29 e-12 (formal 0.21)  T0 2459211.871021(13)  P 2186.116357(16)  corr +0.42 -0.69 +0.01  ATLAS offset -18.3 +- 2.1 s
+   ATLAS as stamped                             N 14  lin chi2  378.6/12  quad chi2  92.6/11  dchi2 286.0  Pdot -3.47 +- 0.60 e-12 (formal 0.21)  T0 2459211.870999(25)  P 2186.116318(31)  corr +0.35 -0.72 -0.00
+  [per-CCD Gaia, block, no 5-MAD clip]
+   Gaia+TESS+ATLAS(+15 s)                       N 14  lin chi2  123.7/12  quad chi2  20.4/11  dchi2 103.3  Pdot -3.21 +- 0.43 e-12 (formal 0.32)  T0 2459211.871008(19)  P 2186.116342(19)  corr +0.26 -0.81 -0.32
+   no TESS (Gaia+ATLAS)                         N 10  lin chi2   99.9/8  quad chi2  15.4/7  dchi2  84.5  Pdot -3.69 +- 0.60 e-12 (formal 0.40)  T0 2459211.871019(23)  P 2186.116330(31)  corr +0.27 -0.67 +0.18
+   all incl. ASAS-SN                            N 24  lin chi2  133.4/22  quad chi2  27.6/21  dchi2 105.8  Pdot -3.23 +- 0.36 e-12 (formal 0.31)  T0 2459211.871008(16)  P 2186.116341(16)  corr +0.25 -0.81 -0.32
+   free ATLAS offset                            N 14  lin chi2  123.6/11  quad chi2  18.8/10  dchi2 104.8  Pdot -3.27 +- 0.44 e-12 (formal 0.32)  T0 2459211.871014(20)  P 2186.116349(21)  corr +0.36 -0.81 -0.35  ATLAS offset -17.9 +- 2.2 s
+   ATLAS as stamped                             N 14  lin chi2  165.4/12  quad chi2  83.7/11  dchi2  81.6  Pdot -2.85 +- 0.87 e-12 (formal 0.32)  T0 2459211.870972(38)  P 2186.116304(38)  corr +0.26 -0.81 -0.32
+  [per-CCD Gaia averaged per transit, diag]
+   Gaia+TESS+ATLAS(+15 s)                       N 14  lin chi2  120.3/12  quad chi2  12.9/11  dchi2 107.4  Pdot -3.17 +- 0.33 e-12 (formal 0.31)  T0 2459211.871004(14)  P 2186.116344(15)  corr +0.29 -0.81 -0.31
+   no TESS (Gaia+ATLAS)                         N 10  lin chi2   94.2/8  quad chi2   8.5/7  dchi2  85.7  Pdot -3.60 +- 0.43 e-12 (formal 0.39)  T0 2459211.871013(16)  P 2186.116333(23)  corr +0.30 -0.65 +0.20
+   all incl. ASAS-SN                            N 24  lin chi2  130.1/22  quad chi2  20.1/21  dchi2 110.0  Pdot -3.19 +- 0.30 e-12 (formal 0.30)  T0 2459211.871004(13)  P 2186.116343(13)  corr +0.28 -0.81 -0.31
+   free ATLAS offset                            N 14  lin chi2  120.2/11  quad chi2  11.4/10  dchi2 108.8  Pdot -3.23 +- 0.33 e-12 (formal 0.31)  T0 2459211.871010(15)  P 2186.116351(16)  corr +0.38 -0.80 -0.34  ATLAS offset -17.7 +- 2.2 s
+   ATLAS as stamped                             N 14  lin chi2  163.4/12  quad chi2  75.9/11  dchi2  87.5  Pdot -2.86 +- 0.80 e-12 (formal 0.31)  T0 2459211.870971(35)  P 2186.116307(36)  corr +0.29 -0.81 -0.31
+  [per-CCD Gaia, block, error = max(Delta chi2 = 1, transit bootstrap)]
+   Gaia+TESS+ATLAS(+15 s)                       N 14  lin chi2   98.8/12  quad chi2  12.0/11  dchi2  86.7  Pdot -3.07 +- 0.35 e-12 (formal 0.33)  T0 2459211.870995(16)  P 2186.116348(14)  corr +0.20 -0.83 -0.26
+   no TESS (Gaia+ATLAS)                         N 10  lin chi2   77.6/8  quad chi2   8.4/7  dchi2  69.2  Pdot -3.54 +- 0.47 e-12 (formal 0.43)  T0 2459211.871007(19)  P 2186.116337(23)  corr +0.21 -0.72 +0.21
+
+5. Change (adopted per-CCD minus paper), in units of the paper's scaled sigma:
+   T0   +1.98 s  (+1.24 sigma)
+   P    -2.902e-06 s  (-0.18 sigma)
+   Pdot -0.352 e-12 (-0.91 sigma)
+   no-TESS Pdot -0.269 e-12 (-0.48 sigma)
+   Delta chi2 66.5 -> 132.6

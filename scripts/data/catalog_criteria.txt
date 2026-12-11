@@ -1,0 +1,13 @@
+DR2 : {'source_id': 6.068009304224119e+18, 'phot_g_mean_mag': 16.143763, 'bp_rp': 0.23478222, 'parallax': 0.6090741143410398, 'parallax_error': 0.0832796928668169, 'parallax_over_error': 7.313597, 'phot_bp_rp_excess_factor': 1.2532976, 'pmra': -5.075155669968398, 'pmdec': 1.0985849087612956, 'visibility_periods_used': 12.0, 'astrometric_excess_noise': 0.1310383135590478} ruwe 0.98462117
+EDR3: {'source_id': 6.068009304224119e+18, 'phot_g_mean_mag': 16.109385, 'bp_rp': 0.26586723, 'parallax': 0.6753555463758693, 'parallax_over_error': 14.946005, 'phot_bp_rp_excess_factor': 1.1818609, 'astrometric_sigma5d_max': 0.060836103, 'ruwe': 1.0233876, 'pmra': -5.025043454998513, 'pmdec': 0.9936122372959936, 'visibility_periods_used': 21.0}
+
+Geier+2019 (DR2): G<19 True | BP-RP=0.235<0.7 True | e_plx=13.7%<20 True | M_G=5.067 in (-1,7) True | MS: M_G>=16c-1.8=1.96 True
+   excess 1.253 < 1.703 True | density (5-arcmin count) 85119 deg^-2 > 5e4 -> needs e_plx<10%: 13.7% -> FAIL
+   RPM route: H_G=9.72 in (5,15) True | BP-RP<-0.05 False
+   (Gentile Fusillo 2019 catalogue Density of its entries within 30 arcmin: 79,600-91,700 deg^-2, VizieR J/MNRAS/482/4570)
+
+Culpan+2022 (EDR3): BP-RP=0.266 True | M_G=5.257 True | plx/err=14.95 True | sigma5d_max=0.061 True | C*=0.0162 True | MS cubic 3.75, M_G fainter True
+   5-arcsec neighbours: [{'source_id': 6068009308520945920, 'phot_g_mean_mag': 19.98864, 'sep': 1.9889785022808877}, {'source_id': 6068009308520946048, 'phot_g_mean_mag': 19.548077, 'sep': 1.9598406138310407}, {'source_id': 6068009304224118272, 'phot_g_mean_mag': 16.109385, 'sep': 1.656465313629491e-06}] -> target G-flux fraction 0.934 (>=0.70: set 5b)
+   (if it were in set 5c: strict curve 6.48, M_G fainter False)
+
+Gentile Fusillo 2019 (DR2): M_G > 5.93+5.047c = 7.11 ? False ; 2021 (EDR3): M_G > 6+5c = 7.33 ? False

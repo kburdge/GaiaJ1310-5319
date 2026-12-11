@@ -1,0 +1,36 @@
+Adopted timing table oc_timings_adopted.csv: Gaia rows = per-CCD block-covariance timings (n = number of transits), err_adopted_s = max(Delta chi2 = 1, transit bootstrap);
+other surveys copied unchanged from oc_timings_all.csv.
+   Gaia 2014  N_tr  2  O-C -1052.179 s  err(dchi2=1) 15.46  boot  --   adopted 15.46  usable False
+   Gaia 2015  N_tr 19  O-C    -0.035 s  err(dchi2=1) 2.55  boot 1.79  adopted 2.55  usable True
+   Gaia 2016  N_tr 12  O-C    +2.457 s  err(dchi2=1) 2.47  boot 3.15  adopted 3.15  usable True
+   Gaia 2017  N_tr 24  O-C    -0.803 s  err(dchi2=1) 1.50  boot 1.68  adopted 1.68  usable True
+   Gaia 2018  N_tr 13  O-C    +4.048 s  err(dchi2=1) 4.23  boot 3.55  adopted 4.23  usable True
+   Gaia 2019  N_tr 29  O-C    -0.028 s  err(dchi2=1) 1.12  boot 1.77  adopted 1.77  usable True
+   Gaia 2020  N_tr  1  O-C -1054.988 s  err(dchi2=1) 11.64  boot  --   adopted 11.64  usable False
+
+Ephemeris fits (O-C about T_ref 2457900.023951431, P_ref 2186.116742159 s; T0, P at cycle 51847 from T_ref; Pdot, T0, P errors scaled by sqrt(chi2/dof) of the quadratic fit)
+   ADOPTED Gaia+TESS+ATLAS(+15 s)       N 14  lin chi2   98.8/12  quad chi2  12.0/11  dchi2  86.7  Pdot -3.07 +- 0.35 e-12 (formal 0.33; 8.9 sigma)  T0 2459211.870995(16)  P 2186.116348(14)  corr +0.20 -0.83 -0.26
+   no TESS (Gaia+ATLAS)                 N 10  lin chi2   77.6/8  quad chi2   8.4/7  dchi2  69.2  Pdot -3.54 +- 0.47 e-12 (formal 0.43; 7.6 sigma)  T0 2459211.871007(19)  P 2186.116337(23)  corr +0.21 -0.72 +0.21
+   all incl. ASAS-SN                    N 24  lin chi2  108.8/22  quad chi2  19.3/21  dchi2  89.6  Pdot -3.10 +- 0.33 e-12 (formal 0.33; 9.5 sigma)  T0 2459211.870996(15)  P 2186.116347(13)  corr +0.20 -0.83 -0.26
+   free ATLAS offset                    N 14  lin chi2   98.0/11  quad chi2  10.9/10  dchi2  87.1  Pdot -3.15 +- 0.35 e-12 (formal 0.34; 8.9 sigma)  T0 2459211.871002(17)  P 2186.116354(15)  corr +0.32 -0.83 -0.31  ATLAS offset -17.4 +- 2.2 s (unscaled, as the paper)
+   ATLAS as stamped (no +15 s)          N 14  lin chi2  133.6/12  quad chi2  71.0/11  dchi2  62.6  Pdot -2.61 +- 0.84 e-12 (formal 0.33; 3.1 sigma)  T0 2459211.870952(39)  P 2186.116312(35)  corr +0.20 -0.83 -0.26
+
+ADOPTED summary
+   linear: chi2 98.8 / 12 dof (chi2_nu 8.23); T0 2459211.870875(24)  P 2186.116315(38) s (errors scaled by sqrt(chi2_nu))
+   quadratic: chi2 12.0 / 11 dof (chi2_nu 1.10, scale 1.047)  Delta chi2 86.7
+   Pdot = (-3.074 +- 0.345) e-12 s/s (formal 0.330); |Pdot|/sigma = 8.90; P/|Pdot| = 22.5 Myr
+   T0 = 2459211.8709951 +- 0.0000162 BJD_TDB  (2459211.870995(16));  P = 2186.1163484 +- 0.0000143 s  (2186.116348(14))
+   corr (T0,P) +0.20  (T0,Pdot) -0.83  (P,Pdot) -0.26
+   change vs paper ephemeris (T0 2459211.870986(18), P 2186.116351(16), Pdot -2.96 +- 0.39): T0 +0.79 s, P -2.57e-06 s, Pdot -0.11 e-12
+      at T0 -6 yr: new - old time of minimum = +0.07 s (0.00003 in phase)
+      at T0 +0 yr: new - old time of minimum = +0.79 s (0.00036 in phase)
+      at T0 +6 yr: new - old time of minimum = -0.37 s (-0.00017 in phase)
+
+GR (set B posterior, chainlib.py): Pdot_GR = -3.16 +0.52 -0.61 e-12
+   measured - GR = (+0.09 +0.70 -0.63) e-12 (upper error uses the GR lower error) ; 0.1 sigma
+   Pdot_MT per 1e-9 Msun/yr = +0.136 e-12 (set B median; 4.4 % of |Pdot|)
+   2 sigma: measured - GR < 1.49 e-12  ->  |Mdot| < 1.09e-08 Msun/yr
+   check, old Pdot -2.96 +- 0.39: diff +0.20 +- 0.72 e-12 -> |Mdot| < 1.21e-08 Msun/yr
+   MC cross-check: 97.7th percentile of (measured - GR) = 1.55 e-12 -> |Mdot| < 1.13e-08 Msun/yr
+   timing-equivalent chirp mass: 0.493 +- 0.033 Msun (Pdot -> M ~ |Pdot|^(3/5))
+   (old Pdot -2.96 +- 0.39: 0.482 +- 0.038)

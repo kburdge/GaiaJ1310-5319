@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+figures/
+external/
+private/
+data/timing/*.png
+data/timing/*.pdf
+data/timing/oc_ephemeris_fits_all.txt
+data/sed/extinction_profile.png
