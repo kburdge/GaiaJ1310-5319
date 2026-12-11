@@ -3,6 +3,7 @@ schematic from the ADOPTED per-CCD Roche joint posterior, adopted.py).  Gaia G l
 set, DR4 times; fits from fit_disc_comparison.py, stored in data/disc_comparison_fits.jsonl, chi2 in chi2_disc_comparison.txt), residuals in sigma, and a
 to-scale schematic of the system at phases 0 and 0.25 for the adopted parameters (set-B medians of the chain: q, i, disc radius, rim height; R_WD from M-R).
 Run:  J1310_TIMES=dr4 python fig_disc.py
+Coefficients: set tlusty_50k integrated through the official Gaia DR4 passbands (data/lcurve/coeffs_dr4.json; 2026-12-10).
 RELEASE NOTE: needs the GPU LCURVE port and its wrappers (lcmodel, fitlib, lcurve_gpu, ccdband), which are not distributed."""
 import sys, os, json, numpy as np
 sys.dont_write_bytecode = True
@@ -17,7 +18,7 @@ from matplotlib.collections import PolyCollection
 plt = st.plt
 fits = {r['name']: r for r in map(json.loads, open(HERE+'/data/disc_comparison_fits_ccd.jsonl'))}
 sys.path.insert(0, PATHS['joint_fit']); import ccdband
-L.use_coeffs('tlusty_50k'); S = L.System(); B = ccdband.CCDBand(sig_c=0.0035, beta=1.0); ph = np.linspace(0, 1, 501)
+L.use_coeffs('tlusty_50k', fn=PATHS['lcurve_coeffs']); S = L.System(); B = ccdband.CCDBand(sig_c=0.0035, beta=1.0); ph = np.linspace(0, 1, 501)
 MODELS = [('nodisc', 'No disk', st.C_A, (0, (4, 2))), ('disc', 'Disk', st.C_D, (0, (1, 1.2))), ('disc_edge', 'Disk + irradiated edge', st.BLACK, '-')]
 fig = plt.figure(figsize=(st.W2, 4.1)); gs = fig.add_gridspec(4, 2, width_ratios=[1.5, 1], height_ratios=[3, 1.2, 1.2, 1.2], hspace=0, wspace=0.08)
 ax = fig.add_subplot(gs[0, 0]); axr = [fig.add_subplot(gs[k+1, 0], sharex=ax) for k in range(3)]

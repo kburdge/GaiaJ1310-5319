@@ -1,5 +1,5 @@
 """Galactic orbit of J1310-5319 (McMillan 2017 potential; galpy) and its kinematic classification.
-Inputs (read-only): data/orbit/mc_main.npz, summary.json (orbit_mc.py: Monte Carlo over parallax, proper motion, gamma = -14.7 +- 11 km/s incl. gravitational redshift).
+Inputs (read-only): data/orbit/mc_main.npz, summary.json (orbit_mc.py: Monte Carlo over parallax, proper motion, gamma = -12.3 +- 10.1 km/s minus the gravitational redshift 2.22 km/s).
 orbit_v2  : (left) meridional plane, nominal orbit over +-1 Gyr and 8 Monte Carlo draws over +-0.5 Gyr; (right) Galactic plane, equal aspect, nominal orbit over the past (dashed)
             and next (solid) 0.5 Gyr with the same 8 draws.  Present position = star marker drawn on top.
 toomre_v2 : (left) Toomre diagram of all draws; (right) eccentricity against L_z (Staeckel approximation for all draws, direct +-5 Gyr integrations for a subset)."""

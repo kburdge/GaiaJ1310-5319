@@ -31,17 +31,19 @@ data/
     gaia_{G,BP,RP}_dr4.npz                   transit-level light curves as used by scripts/bprp_colour_check.py
   timing/                       eclipse timings (Gaia per-CCD, TESS, ATLAS, ASAS-SN) and ephemeris fits
     oc_timings_adopted.csv          ADOPTED timings (paper O-C figure and ephemeris)
-    oc_fits_adopted.txt             ADOPTED ephemeris fits (linear, quadratic; T0, P, Pdot)
+    oc_fits_adopted.txt             ADOPTED ephemeris fits (linear, quadratic; T0, P, Pdot); its final GR block (earlier set-B posterior) is marked superseded
     gaia_ccd_timings.csv, oc_timings_ccd.csv, timing_summary.txt, gaia_timings_variant_*.csv   per-CCD Gaia timing products and variants
     oc_timings_all.csv, oc_timings.csv  TESS / ATLAS / ASAS-SN timings (oc_all.py) and the earlier timings it reproduces
     flag_rule.txt                   what the Gaia per-CCD flag rule removes, per system
   tess/sector{64,99,100,101}_lightcurve.csv  TESS light curves extracted from TESScut cutouts (BJD_TDB, differential flux in e-/s)
   posterior/                    joint light-curve + spectrum fit (the adopted solution)
-    ccdroche_post_subset25.npz      random 25 % subset of the 316,800 equally weighted posterior samples
+    ccdroche_post_subset25.npz      random 25 % subset of the 316,800 posterior samples, with their DR4-passband importance weights (w_dr4)
     ccdroche_summary.txt            convergence diagnostics and posterior summary (computed on the full chain)
     derived_ccdroche.txt            derived quantities
     ccdlc_post_subset25.npz, roche_post_subset25.npz   comparison posteriors drawn in the corner-plot figure (5 derived columns)
   orbit/summary.json, mc_main.npz  Galactic orbit Monte Carlo
+  lcurve/coeffs_dr4.json        light-curve limb-darkening (4-coefficient), gravity-darkening and beaming coefficients per Gaia band, by set
+                                name (adopted set: tlusty_50k), integrated through the official Gaia DR4 passbands (v3.5)
   sed/                          DECaPS2 / Gaia DR4 SED check and extinction
     decaps_phot.npz, decaps_dr4_diag.npz, zp_check_dr4.npz   photometry, SED residuals, DECaPS2-to-Gaia DR4 flux tie
     filters/svo_DECam_*.xml         DECam total throughputs (SVO Filter Profile Service)
@@ -142,10 +144,16 @@ One row per timing (Gaia yearly per-CCD timings, TESS sectors, ATLAS seasons, AS
 
 ### `data/posterior/ccdroche_post_subset25.npz`
 `names` (14 sampled parameters), `flat` (samples × parameters), `lnp`, `blobs`, `ens` (ensemble), and derived columns
-`d_q, d_i, d_M_WD, d_M_sdO, d_R_sdO, d_a, d_K1, d_M_chirp, d_R_disc, d_Teff, ...`. The samples are equally weighted.
+`d_q, d_i, d_M_WD, d_M_sdO, d_R_sdO, d_a, d_K1, d_M_chirp, d_R_disc, d_Teff, ...`. The chain was sampled with light-curve coefficients
+integrated through an earlier version of the Gaia passbands. The paper quotes it importance-reweighted to the coefficients integrated
+through the DR4 passbands (`data/lcurve/coeffs_dr4.json`), and two columns carry that reweighting row by row:
+`chi2_LC_dr4` (light-curve χ² of the sample recomputed with the DR4 coefficients, at the same physical gravity-darkening exponent y_G)
+and `w_dr4` = exp(−½[`chi2_LC_dr4` − `blobs[:, 0]`]), normalised to unit mean over this subset (range 0.83–1.20; effective sample size
+99.8 %). The spectrum term does not depend on the Gaia passbands. Use `w_dr4` as sample weights to reproduce the adopted numbers;
+without it the samples are equally weighted (the chain as sampled), and medians move by less than 0.02σ.
 This file is a seeded random 25 % subset of the full chain. Its 16/50/84th percentiles agree with the full chain to
 within Monte Carlo noise, so the last quoted digit of a number can differ slightly from the paper. `scripts/adopted.py`
-loads it.
+loads it and applies `w_dr4` (`load(use_dr4=False)` gives the chain as sampled).
 
 ## Scripts
 
@@ -176,12 +184,15 @@ dust_extinction, healpy, dustmaps, galpy (orbit), or legwork (LISA). Run each sc
 | `catalog_criteria.py` | why earlier hot-subdwarf / white-dwarf catalogues missed J1310-5319 | queries the ESA Gaia archive (DR2/EDR3, only for those catalogues' criteria) |
 | `fig_cmd.py`, `cmd_extinction.py` | colour–magnitude diagram | needs Gaia DR4 gaia_source rows and a 100-pc sample (external), OpenWD spectra |
 | `fig_spectrum.py`, `fig_lines.py` | coadded spectrum and atmospheric fit | needs the TLUSTY/SYNSPEC fitting code and grid (not distributed) |
-| `fig_lc.py`, `fig_disc.py`, `fit_disc_comparison_ccd.py` | light-curve fit, disk comparison | needs the GPU port of LCURVE and its wrappers (not distributed) |
+| `fig_lc.py`, `fig_disc.py`, `fit_disc_comparison_ccd.py` | light-curve fit, disk comparison (`fig_disc.py` and `fit_disc_comparison_ccd.py` read the DR4-passband coefficients in `data/lcurve/coeffs_dr4.json`) | needs the GPU port of LCURVE and its wrappers (not distributed) |
 
 The light-curve models in the paper come from a custom GPU port of LCURVE (Copperwheat et al. 2010) with an added
 opaque disk. That code, and the TLUSTY/SYNSPEC atmosphere-fitting code and model grid, are not part of this
 release. The scripts that need them are included as provenance for the figures. Their outputs are distributed:
 the posterior samples, `scripts/data/disc_comparison_fits_ccd.jsonl` and `scripts/chi2_disc_comparison_ccd.txt`.
+The last two were recomputed with the DR4-passband coefficients (`data/lcurve/coeffs_dr4.json`); their χ² values differ from
+those printed in the paper, which used the coefficients integrated through the earlier passbands, by at most 0.07 %. `fig_lc.py` draws the
+maximum-posterior sample with the coefficients it was sampled with (earlier passbands).
 
 ### External inputs (public; not redistributed)
 

@@ -26,6 +26,7 @@ PATHS = dict(
     orbit=os.path.join(DATA, 'orbit'),                   # Galactic orbit Monte Carlo
     sed=os.path.join(DATA, 'sed'),                       # DECaPS2 / Gaia DR4 SED check, DECam filter curves, extinction profile
     figdata=os.path.join(SCRIPTS, 'data'),               # small inputs of the figure scripts
+    lcurve_coeffs=os.path.join(DATA, 'lcurve', 'coeffs_dr4.json'),   # light-curve limb/gravity-darkening and beaming coefficients, DR4 passbands
     # external (public; see README)
     dr4_passbands=os.path.join(EXTERNAL, 'gaia-dr4-passbands', 'GaiaDR4_G_GBP_GRP_Passbands'),
     decaps_raw=os.path.join(EXTERNAL, 'decaps'),         # DECaPS2 catalogue rows, NOIRLab exposure list, Gaia DR4 field stars

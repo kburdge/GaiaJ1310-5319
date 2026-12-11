@@ -26,6 +26,7 @@ ADOPTED summary
       at T0 +0 yr: new - old time of minimum = +0.79 s (0.00036 in phase)
       at T0 +6 yr: new - old time of minimum = -0.37 s (-0.00017 in phase)
 
+SUPERSEDED (2026-12-10): the GR block below uses the earlier set-B posterior; the adopted values (per-CCD Roche joint fit) are Pdot_GR = -2.96 +0.37 -0.41 e-12, measured - GR = -0.11 +- 0.52 e-12, |Mdot| < 6.4e-09 Msun/yr (2 sigma) (paper Sec. 6; scripts/lisa_snr_adopted.py).
 GR (set B posterior, chainlib.py): Pdot_GR = -3.16 +0.52 -0.61 e-12
    measured - GR = (+0.09 +0.70 -0.63) e-12 (upper error uses the GR lower error) ; 0.1 sigma
    Pdot_MT per 1e-9 Msun/yr = +0.136 e-12 (set B median; 4.4 % of |Pdot|)

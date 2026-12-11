@@ -36,8 +36,8 @@ PMRA, PMRA_ERR = -5.1037, 0.0109
 PMDEC, PMDEC_ERR = 1.0353, 0.0147
 # gaiadr4.gaia_source row fetched 2026-12-08 (gaia_row/row.csv)
 C_PLX_PMRA, C_PLX_PMDEC, C_PMRA_PMDEC = 0.08421137, 0.13009788, -0.010750534
-GAMMA, GAMMA_ERR = -12.3, 11.0        # km/s, barycentric, V = gamma - K sin 2pi(phi - phi0)
-VGRAV = 0.636 * 0.5 / 0.135           # km/s, GM/(Rc) of the donor, M 0.5 Msun, R 0.135 Rsun
+GAMMA, GAMMA_ERR = -12.3, 10.1        # km/s, barycentric, V = gamma - K sin 2pi(phi - phi0); error = exposure jackknife
+VGRAV = 2.22                          # km/s, gravitational redshift of the donor, adopted joint-fit median (data/posterior/derived_ccdroche.txt)
 USUN, VSUN, WSUN = 11.1, 12.24, 7.25  # Schoenrich+ 2010
 ZSUN = 0.0208                         # kpc, Bennett & Bovy 2019
 KMAS = 4.740470463533349
@@ -286,7 +286,7 @@ def main():
                                     t_gyr=np.linspace(0, TINT, NT))
             sys.stdout.flush()
     # ---------------- sensitivity table
-    print("\n" + "=" * 100 + "\nSENSITIVITY TABLE  (nominal orbit | MC median [16-84 %]); gamma variants keep sigma = 11 km/s; ecc, zmax, rperi, rapo from numerical integration (subset)")
+    print("\n" + "=" * 100 + "\nSENSITIVITY TABLE  (nominal orbit | MC median [16-84 %]); gamma variants keep sigma = 10.1 km/s; ecc, zmax, rperi, rapo from numerical integration (subset)")
     cols = [("U", "{:.1f}"), ("V", "{:.1f}"), ("W", "{:.1f}"), ("ecc", "{:.3f}"), ("zmax", "{:.3f}"), ("rperi", "{:.2f}"),
             ("rapo", "{:.2f}"), ("Lz", "{:.0f}"), ("TD_D", "{:.3f}")]
     print(f"{'configuration':52s}" + "".join(f"{k:>24s}" for k, _ in cols))
