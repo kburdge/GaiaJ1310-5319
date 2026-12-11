@@ -51,13 +51,15 @@ disc: 31 starts; best chi2 1135.91; best five 1135.91 (q 0.899), 1138.93 (q 0.95
    free_16    chi2   1158.44  pre-polish   1158.50  {'q': 0.7355, 'iangle': 81.703, 'dt0': 0.0013, 'fdisc': 0.7219, 'hrim': 0.0231, 'ltd': 4.0468}  pinned []  G/BP/RP 972.2/96.1/90.2
    free_12    chi2   1161.77  pre-polish   1161.79  {'q': 0.8138, 'iangle': 81.7813, 'dt0': 0.0015, 'fdisc': 0.7293, 'hrim': 0.0281, 'ltd': 4.0747}  pinned []  G/BP/RP 975.2/96.5/90.1
    free_08    chi2   1162.43  pre-polish   1162.43  {'q': 0.9366, 'iangle': 80.7533, 'dt0': 0.0012, 'fdisc': 0.8116, 'hrim': 0.0199, 'ltd': 4.0519}  pinned []  G/BP/RP 981.8/91.3/89.3
-disc_edge: 10 starts; best chi2 1033.94; best five 1033.94 (q 0.619), 1035.90 (q 0.664), 1039.72 (q 0.761), 1041.95 (q 0.749), 1049.58 (q 0.832)
+disc_edge: 12 starts; best chi2 1033.94; best five 1033.94 (q 0.619), 1035.90 (q 0.664), 1039.72 (q 0.761), 1041.95 (q 0.749), 1047.22 (q 0.851)
    edge_00    chi2   1033.94  pre-polish   1033.98  {'q': 0.6192, 'iangle': 79.576, 'dt0': 0.001, 'fdisc': 0.6969, 'hrim': 0.0063, 'ltd': 3.9588, 'absorb_edge': 1.5259}  pinned []  G/BP/RP 862.6/86.9/84.5
    edge_03    chi2   1035.90  pre-polish   1035.90  {'q': 0.6639, 'iangle': 79.5508, 'dt0': 0.001, 'fdisc': 0.7249, 'hrim': 0.0055, 'ltd': 3.9619, 'absorb_edge': 1.9939}  pinned []  G/BP/RP 865.0/86.4/84.5
    edge_05    chi2   1039.72  pre-polish   1039.83  {'q': 0.7612, 'iangle': 78.1995, 'dt0': 0.0007, 'fdisc': 0.7446, 'hrim': 0.0066, 'ltd': 3.9804, 'absorb_edge': 1.1681}  pinned []  G/BP/RP 866.3/88.4/85.0
    edge_04    chi2   1041.95  pre-polish   1041.95  {'q': 0.7487, 'iangle': 78.1851, 'dt0': 0.0011, 'fdisc': 0.7504, 'hrim': 0.0052, 'ltd': 3.9754, 'absorb_edge': 1.9319}  pinned []  G/BP/RP 869.6/87.5/84.8
+   edge_08    chi2   1047.22  pre-polish   1049.59  {'q': 0.851, 'iangle': 78.6703, 'dt0': 0.0009, 'fdisc': 0.7278, 'hrim': 0.0169, 'ltd': 4.0185, 'absorb_edge': 0.2412}  pinned []  G/BP/RP 872.2/89.9/85.1
    edge_01    chi2   1049.58  pre-polish   1049.58  {'q': 0.8325, 'iangle': 78.0505, 'dt0': 0.001, 'fdisc': 0.7626, 'hrim': 0.0083, 'ltd': 3.9945, 'absorb_edge': 1.2858}  pinned []  G/BP/RP 877.9/87.0/84.7
    edge_11    chi2   1052.23  pre-polish   1052.23  {'q': 0.6475, 'iangle': 80.3997, 'dt0': 0.0008, 'fdisc': 0.7398, 'hrim': 0.0056, 'ltd': 3.9664, 'absorb_edge': 1.677}  pinned []  G/BP/RP 884.2/84.1/84.0
+   edge_10    chi2   1059.82  pre-polish   1062.79  {'q': 0.9034, 'iangle': 78.2719, 'dt0': 0.0011, 'fdisc': 0.7904, 'hrim': 0.0095, 'ltd': 4.0027, 'absorb_edge': 0.6237}  pinned []  G/BP/RP 887.9/87.2/84.8
    edge_09    chi2   1061.53  pre-polish   1061.53  {'q': 0.7002, 'iangle': 80.1253, 'dt0': 0.0006, 'fdisc': 0.7323, 'hrim': 0.0083, 'ltd': 3.9757, 'absorb_edge': 2.2498}  pinned []  G/BP/RP 894.6/83.4/83.5
    edge_07    chi2   1061.69  pre-polish   1061.69  {'q': 0.866, 'iangle': 77.829, 'dt0': 0.0012, 'fdisc': 0.7917, 'hrim': 0.0051, 'ltd': 3.9877, 'absorb_edge': 2.819}  pinned []  G/BP/RP 891.6/85.7/84.4
    edge_02    chi2   1109.58  pre-polish   1109.89  {'q': 1.1144, 'iangle': 77.2499, 'dt0': 0.001, 'fdisc': 0.8781, 'hrim': 0.0061, 'ltd': 4.0114, 'absorb_edge': 1.126}  pinned []  G/BP/RP 939.6/85.6/84.4
