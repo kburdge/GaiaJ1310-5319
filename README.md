@@ -184,15 +184,15 @@ dust_extinction, healpy, dustmaps, galpy (orbit), or legwork (LISA). Run each sc
 | `catalog_criteria.py` | why earlier hot-subdwarf / white-dwarf catalogues missed J1310-5319 | queries the ESA Gaia archive (DR2/EDR3, only for those catalogues' criteria) |
 | `fig_cmd.py`, `cmd_extinction.py` | colour–magnitude diagram | needs Gaia DR4 gaia_source rows and a 100-pc sample (external), OpenWD spectra |
 | `fig_spectrum.py`, `fig_lines.py` | coadded spectrum and atmospheric fit | needs the TLUSTY/SYNSPEC fitting code and grid (not distributed) |
-| `fig_lc.py`, `fig_disc.py`, `fit_disc_comparison_ccd.py` | light-curve fit, disk comparison (`fig_disc.py` and `fit_disc_comparison_ccd.py` read the DR4-passband coefficients in `data/lcurve/coeffs_dr4.json`) | needs the GPU port of LCURVE and its wrappers (not distributed) |
+| `fig_lc.py`, `fig_disc.py`, `fit_disc_comparison_ccd.py` | light-curve fit, disk comparison (all three read the DR4-passband coefficients in `data/lcurve/coeffs_dr4.json`) | needs the GPU port of LCURVE and its wrappers (not distributed) |
 
 The light-curve models in the paper come from a custom GPU port of LCURVE (Copperwheat et al. 2010) with an added
 opaque disk. That code, and the TLUSTY/SYNSPEC atmosphere-fitting code and model grid, are not part of this
 release. The scripts that need them are included as provenance for the figures. Their outputs are distributed:
 the posterior samples, `scripts/data/disc_comparison_fits_ccd.jsonl` and `scripts/chi2_disc_comparison_ccd.txt`.
-The last two were recomputed with the DR4-passband coefficients (`data/lcurve/coeffs_dr4.json`); their χ² values differ from
-those printed in the paper, which used the coefficients integrated through the earlier passbands, by at most 0.07 %. `fig_lc.py` draws the
-maximum-posterior sample with the coefficients it was sampled with (earlier passbands).
+The last two were computed with the DR4-passband coefficients (`data/lcurve/coeffs_dr4.json`), as are the χ² values printed in the paper for
+this comparison. `fig_lc.py` draws the maximum-posterior sample (sampled with the coefficients integrated through the earlier passbands) with the
+DR4-passband coefficients; the plotted model changes by at most 4e-5 of the normalised flux.
 
 ### External inputs (public; not redistributed)
 

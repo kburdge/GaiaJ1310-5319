@@ -15,10 +15,14 @@ import jointlib as J
 L = J.L
 plt = st.plt
 d = AD.load(); v = {k: float(d['map'][k]) for k in J.LC_FREE}      # maximum-posterior sample of the ADOPTED posterior (light-curve parameters)
+jt0 = J.Joint(use_lc=True, use_spec=False, g_ccd=dict(sig_c=0.0035, beta=1.0)); tot0 = jt0.ft.chi2(jt0.ft.v2u(v))   # as sampled (earlier-passband coefficients)
+assert abs(tot0-d['blobs'][int(np.argmax(d['lnp'])), 0]) < 0.05, (tot0, d['blobs'][int(np.argmax(d['lnp'])), 0])
+# 2026-12-11: the plotted model uses the coefficients integrated through the DR4 passbands (data/lcurve/coeffs_dr4.json; as the adopted, DR4-reweighted
+# posterior); same sample.  Change vs the as-sampled coefficients: max 4e-5 of the normalised flux; chi2 per band 862.89/87.29/84.82 -> 862.78/87.32/84.82.
+_uc = J.L.use_coeffs; J.L.use_coeffs = lambda name, fn=PATHS['lcurve_coeffs']: _uc(name, fn=fn)
 jt = J.Joint(use_lc=True, use_spec=False, g_ccd=dict(sig_c=0.0035, beta=1.0)); ft = jt.ft; S = jt.S; bands = jt.bands
 tot, res, P, t0 = ft.chi2(ft.v2u(v), full=True)
-print('adopted max-posterior sample: chi2_LC %.2f (%s), N %d; q %.4f i %.3f ; stored blob chi2_LC %.2f' % (tot, ', '.join('%s %.1f/%d' % (b.name, res[b.name][0], b.n) for b in bands), sum(b.n for b in bands), v['q'], v['iangle'], d['blobs'][int(np.argmax(d['lnp'])), 0]))
-assert abs(tot-d['blobs'][int(np.argmax(d['lnp'])), 0]) < 0.05
+print('adopted max-posterior sample, DR4-passband coefficients: chi2_LC %.2f (%s), N %d; q %.4f i %.3f ; as sampled %.2f (stored blob %.2f)' % (tot, ', '.join('%s %.1f/%d' % (b.name, res[b.name][0], b.n) for b in bands), sum(b.n for b in bands), v['q'], v['iangle'], tot0, d['blobs'][int(np.argmax(d['lnp'])), 0]))
 print('BP/RP error rescale factors:', {b.name: float(np.load(os.path.join(PATHS['lcurve_fit'], 'gaia_%s.npz' % b.name))['rescale']) for b in bands[1:]})
 ph = np.linspace(0, 1, 501)
 fig, ax = plt.subplots(2, 3, figsize=(st.W2, 3.0), sharex='col', sharey='row', gridspec_kw=dict(height_ratios=st.HR, hspace=0, wspace=0.06))
