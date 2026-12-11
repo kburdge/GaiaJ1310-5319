@@ -19,7 +19,7 @@ log T_disc                                   3.9539  +0.0181 -0.1723
 T_WD 95% range: 10834 - 155757 K (prior 10^4.0 - 10^5.2)
 Teff                                         50095  +1180 -1131
 log He/H                                     -0.6314  +0.1241 -0.1349
-log He/H with errors x 1.2 (spec_noise_mc.txt): -0.631 +0.149 -0.162
+Teff with errors x 1.1 (spec_noise_roche_summary.txt): 50095 +1298 -1244
 gravitational redshift of donor (km/s)       2.22  +0.15 -0.14
 mass to accrete to reach 0.85 Msun           0.173  +0.044 -0.041
 mass to accrete to reach 0.90 Msun           0.223  +0.044 -0.041
