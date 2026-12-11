@@ -1,5 +1,0 @@
-Gaia per-CCD G (block likelihood, sig_c 0.35 %) + transit-level BP/RP (N = 1026), coefficient set tlusty_50k (DR4 passbands, data/lcurve/coeffs_dr4.json), DR4 epoch times, rescaled Gaia errors; fit_disc_comparison.py
-reference (fits2.jsonl a_tlusty_50k_t): chi2 229.99
-no disc (q, i, dt0 free)                   chi2  13584.9   G/BP/RP 12706.1/622.2/256.6   q 0.150  i 88.70  pinned ['q']
-opaque disc, no edge irradiation (6 free)  chi2   1152.2   G/BP/RP 971.3/91.8/89.2   q 1.145  i 77.35  pinned []
-disc with irradiated edge (7 free)         chi2   1034.0   G/BP/RP 862.7/86.9/84.5   q 0.619  i 79.58  pinned []

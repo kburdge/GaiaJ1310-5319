@@ -1,0 +1,87 @@
+nodisc: 20 starts; best chi2 13582.48; best five 13582.48 (q 0.150), 13583.10 (q 0.150), 13584.43 (q 0.150), 13584.50 (q 0.150), 13584.58 (q 0.150)
+   nodisc_11  chi2  13582.48  pre-polish  13582.57  {'q': 0.15, 'iangle': 88.6888, 'dt0': 0.0003}  pinned ['q']  G/BP/RP 12702.5/622.8/257.2
+   nodisc_08  chi2  13583.10  pre-polish  13586.99  {'q': 0.15, 'iangle': 88.6878, 'dt0': 0.0003}  pinned ['q']  G/BP/RP 12703.1/622.8/257.2
+   nodisc_17  chi2  13584.43  pre-polish  13584.43  {'q': 0.15, 'iangle': 88.6961, 'dt0': 0.0002}  pinned ['q']  G/BP/RP 12705.3/622.5/256.6
+   nodisc_04  chi2  13584.50  pre-polish  13584.87  {'q': 0.15, 'iangle': 88.7001, 'dt0': 0.0003}  pinned ['q']  G/BP/RP 12704.4/622.9/257.2
+   nodisc_06  chi2  13584.58  pre-polish  13585.61  {'q': 0.15, 'iangle': 88.695, 'dt0': 0.0002}  pinned ['q']  G/BP/RP 12705.5/622.5/256.6
+   nodisc_02  chi2  13585.58  pre-polish  13585.59  {'q': 0.15, 'iangle': 87.1771, 'dt0': -0.0005}  pinned ['q']  G/BP/RP 12700.2/627.7/257.8
+   nodisc_01  chi2  13586.79  pre-polish  13586.79  {'q': 0.15, 'iangle': 88.7654, 'dt0': 0.0004}  pinned ['q']  G/BP/RP 12705.2/623.7/257.9
+   nodisc_13  chi2  13587.52  pre-polish  13587.53  {'q': 0.1501, 'iangle': 88.7507, 'dt0': -0.0004}  pinned ['q']  G/BP/RP 12706.4/623.7/257.4
+   nodisc_03  chi2  13587.90  pre-polish  13587.90  {'q': 0.15, 'iangle': 88.7883, 'dt0': -0.0003}  pinned ['q']  G/BP/RP 12706.1/624.8/257.0
+   nodisc_19  chi2  13588.60  pre-polish  13588.61  {'q': 0.1501, 'iangle': 87.1983, 'dt0': -0.0}  pinned ['q']  G/BP/RP 12704.5/625.6/258.6
+   nodisc_09  chi2  13590.27  pre-polish  13590.29  {'q': 0.15, 'iangle': 87.1779, 'dt0': 0.0007}  pinned ['q']  G/BP/RP 12710.5/622.3/257.5
+   nodisc_18  chi2  13591.59  pre-polish  13593.13  {'q': 0.15, 'iangle': 87.1975, 'dt0': 0.001}  pinned ['q']  G/BP/RP 12712.4/621.1/258.1
+   nodisc_16  chi2  13593.10  pre-polish  13598.69  {'q': 0.15, 'iangle': 88.6994, 'dt0': 0.0013}  pinned ['q']  G/BP/RP 12719.2/617.3/256.6
+   nodisc_05  chi2  13593.65  pre-polish  13593.65  {'q': 0.15, 'iangle': 88.7547, 'dt0': 0.0014}  pinned ['q']  G/BP/RP 12719.5/616.9/257.2
+   nodisc_00  chi2  13598.40  pre-polish  13598.40  {'q': 0.15, 'iangle': 86.2077, 'dt0': -0.0002}  pinned ['q']  G/BP/RP 12716.8/624.6/257.1
+   nodisc_07  chi2  13598.51  pre-polish  13598.78  {'q': 0.15, 'iangle': 86.2385, 'dt0': -0.0001}  pinned ['q']  G/BP/RP 12718.1/623.4/257.0
+   nodisc_15  chi2  13598.60  pre-polish  13598.61  {'q': 0.15, 'iangle': 86.1939, 'dt0': -0.0002}  pinned ['q']  G/BP/RP 12718.7/622.7/257.2
+   nodisc_14  chi2  13599.28  pre-polish  13599.28  {'q': 0.15, 'iangle': 86.2179, 'dt0': -0.0002}  pinned ['q']  G/BP/RP 12718.2/624.2/256.9
+   nodisc_10  chi2  13600.71  pre-polish  13600.71  {'q': 0.15, 'iangle': 86.1983, 'dt0': 0.0}  pinned ['q']  G/BP/RP 12721.1/622.8/256.8
+   nodisc_12  chi2  13604.01  pre-polish  13604.01  {'q': 0.15, 'iangle': 87.8045, 'dt0': -0.0001}  pinned ['q']  G/BP/RP 12726.7/620.5/256.8
+disc: 31 starts; best chi2 1135.91; best five 1135.91 (q 0.899), 1138.93 (q 0.956), 1138.95 (q 0.956), 1139.50 (q 0.776), 1139.53 (q 0.776)
+   s4_repol_00 chi2   1135.91  pre-polish   1136.39  {'q': 0.8994, 'iangle': 79.301, 'dt0': 0.0015, 'fdisc': 0.7947, 'hrim': 0.015, 'ltd': 4.0288}  pinned []  G/BP/RP 952.8/93.6/89.5
+   s3_repol_00 chi2   1138.93  pre-polish   1138.93  {'q': 0.9562, 'iangle': 78.3708, 'dt0': 0.0012, 'fdisc': 0.8069, 'hrim': 0.0138, 'ltd': 4.0255}  pinned []  G/BP/RP 954.0/95.3/89.6
+   free_07    chi2   1138.95  pre-polish   1139.23  {'q': 0.9562, 'iangle': 78.3708, 'dt0': 0.0012, 'fdisc': 0.8069, 'hrim': 0.0138, 'ltd': 4.0255}  pinned []  G/BP/RP 954.1/95.3/89.6
+   repol_00   chi2   1139.50  pre-polish   1139.52  {'q': 0.7757, 'iangle': 78.9963, 'dt0': 0.0015, 'fdisc': 0.7488, 'hrim': 0.0129, 'ltd': 4.0052}  pinned []  G/BP/RP 950.9/98.0/90.6
+   free_09    chi2   1139.53  pre-polish   1139.98  {'q': 0.7756, 'iangle': 78.9968, 'dt0': 0.0015, 'fdisc': 0.7487, 'hrim': 0.0129, 'ltd': 4.0052}  pinned []  G/BP/RP 950.9/98.0/90.6
+   s3_repol_01 chi2   1139.95  pre-polish   1140.01  {'q': 0.7888, 'iangle': 78.2095, 'dt0': 0.0014, 'fdisc': 0.7673, 'hrim': 0.0079, 'ltd': 3.991}  pinned []  G/BP/RP 952.4/97.5/90.0
+   free_11    chi2   1140.03  pre-polish   1140.34  {'q': 0.7889, 'iangle': 78.2087, 'dt0': 0.0014, 'fdisc': 0.7674, 'hrim': 0.0079, 'ltd': 3.991}  pinned []  G/BP/RP 952.5/97.5/90.0
+   s3_repol_02 chi2   1140.16  pre-polish   1140.19  {'q': 0.7869, 'iangle': 78.8952, 'dt0': 0.0013, 'fdisc': 0.754, 'hrim': 0.0123, 'ltd': 4.0045}  pinned []  G/BP/RP 951.3/98.4/90.5
+   free_23    chi2   1140.19  pre-polish   1140.23  {'q': 0.7869, 'iangle': 78.8952, 'dt0': 0.0013, 'fdisc': 0.754, 'hrim': 0.0123, 'ltd': 4.0046}  pinned []  G/BP/RP 951.3/98.4/90.5
+   repol_01   chi2   1140.74  pre-polish   1140.75  {'q': 0.8539, 'iangle': 80.1297, 'dt0': 0.0015, 'fdisc': 0.7879, 'hrim': 0.0159, 'ltd': 4.028}  pinned []  G/BP/RP 958.9/92.8/89.0
+   free_17    chi2   1140.75  pre-polish   1140.75  {'q': 0.854, 'iangle': 80.1295, 'dt0': 0.0015, 'fdisc': 0.7879, 'hrim': 0.0159, 'ltd': 4.028}  pinned []  G/BP/RP 958.9/92.8/89.0
+   repol_02   chi2   1140.86  pre-polish   1141.32  {'q': 0.8348, 'iangle': 78.3105, 'dt0': 0.0014, 'fdisc': 0.7661, 'hrim': 0.0126, 'ltd': 4.0085}  pinned []  G/BP/RP 952.2/98.1/90.7
+   free_06    chi2   1141.32  pre-polish   1141.65  {'q': 0.8345, 'iangle': 78.3056, 'dt0': 0.0014, 'fdisc': 0.765, 'hrim': 0.0127, 'ltd': 4.0091}  pinned []  G/BP/RP 952.5/98.2/90.6
+   free_01    chi2   1141.37  pre-polish   1141.37  {'q': 0.7638, 'iangle': 78.9033, 'dt0': 0.0015, 'fdisc': 0.7495, 'hrim': 0.0107, 'ltd': 3.9954}  pinned []  G/BP/RP 952.5/98.2/90.7
+   free_02    chi2   1143.55  pre-polish   1143.55  {'q': 0.8658, 'iangle': 78.25, 'dt0': 0.0015, 'fdisc': 0.7593, 'hrim': 0.0154, 'ltd': 4.0175}  pinned []  G/BP/RP 953.6/99.2/90.8
+   free_19    chi2   1144.19  pre-polish   1144.19  {'q': 0.7548, 'iangle': 79.1078, 'dt0': 0.0016, 'fdisc': 0.7293, 'hrim': 0.0147, 'ltd': 4.01}  pinned []  G/BP/RP 954.9/98.6/90.7
+   free_20    chi2   1145.65  pre-polish   1145.65  {'q': 0.752, 'iangle': 79.1361, 'dt0': 0.0014, 'fdisc': 0.7238, 'hrim': 0.0158, 'ltd': 4.016}  pinned []  G/BP/RP 956.4/98.6/90.7
+   free_18    chi2   1145.86  pre-polish   1146.86  {'q': 1.0107, 'iangle': 77.6606, 'dt0': 0.0013, 'fdisc': 0.8485, 'hrim': 0.0089, 'ltd': 4.0134}  pinned []  G/BP/RP 964.1/93.0/88.8
+   free_15    chi2   1146.88  pre-polish   1146.88  {'q': 1.0353, 'iangle': 78.3396, 'dt0': 0.0015, 'fdisc': 0.8334, 'hrim': 0.0148, 'ltd': 4.0346}  pinned []  G/BP/RP 964.7/92.6/89.5
+   free_21    chi2   1148.71  pre-polish   1148.89  {'q': 1.061, 'iangle': 78.1985, 'dt0': 0.0013, 'fdisc': 0.8447, 'hrim': 0.0138, 'ltd': 4.0315}  pinned []  G/BP/RP 966.7/92.8/89.3
+   free_14    chi2   1149.58  pre-polish   1149.58  {'q': 0.7674, 'iangle': 81.2403, 'dt0': 0.0015, 'fdisc': 0.729, 'hrim': 0.0218, 'ltd': 4.0409}  pinned []  G/BP/RP 960.2/98.6/90.8
+   free_03    chi2   1150.84  pre-polish   1150.97  {'q': 0.6556, 'iangle': 79.2207, 'dt0': 0.0016, 'fdisc': 0.7233, 'hrim': 0.0075, 'ltd': 3.9744}  pinned []  G/BP/RP 960.1/100.0/90.7
+   free_00    chi2   1152.24  pre-polish   1152.24  {'q': 1.1453, 'iangle': 77.3537, 'dt0': 0.0013, 'fdisc': 0.8827, 'hrim': 0.0103, 'ltd': 4.0244}  pinned []  G/BP/RP 971.3/91.8/89.2
+   free_10    chi2   1152.87  pre-polish   1153.35  {'q': 0.8791, 'iangle': 80.9105, 'dt0': 0.0012, 'fdisc': 0.7829, 'hrim': 0.0206, 'ltd': 4.0465}  pinned []  G/BP/RP 969.9/93.4/89.6
+   free_22    chi2   1152.98  pre-polish   1152.98  {'q': 0.8496, 'iangle': 81.1386, 'dt0': 0.0012, 'fdisc': 0.7356, 'hrim': 0.0266, 'ltd': 4.0685}  pinned []  G/BP/RP 964.1/98.4/90.5
+   free_04    chi2   1153.04  pre-polish   1153.07  {'q': 1.1798, 'iangle': 78.6955, 'dt0': 0.0013, 'fdisc': 0.8404, 'hrim': 0.0227, 'ltd': 4.0663}  pinned []  G/BP/RP 970.0/93.7/89.3
+   free_05    chi2   1154.21  pre-polish   1154.22  {'q': 1.0975, 'iangle': 77.7132, 'dt0': 0.0015, 'fdisc': 0.8316, 'hrim': 0.0168, 'ltd': 4.0379}  pinned []  G/BP/RP 968.5/95.6/90.1
+   free_13    chi2   1155.86  pre-polish   1155.95  {'q': 0.922, 'iangle': 80.783, 'dt0': 0.001, 'fdisc': 0.7934, 'hrim': 0.0215, 'ltd': 4.0527}  pinned []  G/BP/RP 973.9/92.7/89.3
+   free_16    chi2   1158.44  pre-polish   1158.50  {'q': 0.7355, 'iangle': 81.703, 'dt0': 0.0013, 'fdisc': 0.7219, 'hrim': 0.0231, 'ltd': 4.0468}  pinned []  G/BP/RP 972.2/96.1/90.2
+   free_12    chi2   1161.77  pre-polish   1161.79  {'q': 0.8138, 'iangle': 81.7813, 'dt0': 0.0015, 'fdisc': 0.7293, 'hrim': 0.0281, 'ltd': 4.0747}  pinned []  G/BP/RP 975.2/96.5/90.1
+   free_08    chi2   1162.43  pre-polish   1162.43  {'q': 0.9366, 'iangle': 80.7533, 'dt0': 0.0012, 'fdisc': 0.8116, 'hrim': 0.0199, 'ltd': 4.0519}  pinned []  G/BP/RP 981.8/91.3/89.3
+disc_edge: 10 starts; best chi2 1033.94; best five 1033.94 (q 0.619), 1035.90 (q 0.664), 1039.72 (q 0.761), 1041.95 (q 0.749), 1049.58 (q 0.832)
+   edge_00    chi2   1033.94  pre-polish   1033.98  {'q': 0.6192, 'iangle': 79.576, 'dt0': 0.001, 'fdisc': 0.6969, 'hrim': 0.0063, 'ltd': 3.9588, 'absorb_edge': 1.5259}  pinned []  G/BP/RP 862.6/86.9/84.5
+   edge_03    chi2   1035.90  pre-polish   1035.90  {'q': 0.6639, 'iangle': 79.5508, 'dt0': 0.001, 'fdisc': 0.7249, 'hrim': 0.0055, 'ltd': 3.9619, 'absorb_edge': 1.9939}  pinned []  G/BP/RP 865.0/86.4/84.5
+   edge_05    chi2   1039.72  pre-polish   1039.83  {'q': 0.7612, 'iangle': 78.1995, 'dt0': 0.0007, 'fdisc': 0.7446, 'hrim': 0.0066, 'ltd': 3.9804, 'absorb_edge': 1.1681}  pinned []  G/BP/RP 866.3/88.4/85.0
+   edge_04    chi2   1041.95  pre-polish   1041.95  {'q': 0.7487, 'iangle': 78.1851, 'dt0': 0.0011, 'fdisc': 0.7504, 'hrim': 0.0052, 'ltd': 3.9754, 'absorb_edge': 1.9319}  pinned []  G/BP/RP 869.6/87.5/84.8
+   edge_01    chi2   1049.58  pre-polish   1049.58  {'q': 0.8325, 'iangle': 78.0505, 'dt0': 0.001, 'fdisc': 0.7626, 'hrim': 0.0083, 'ltd': 3.9945, 'absorb_edge': 1.2858}  pinned []  G/BP/RP 877.9/87.0/84.7
+   edge_11    chi2   1052.23  pre-polish   1052.23  {'q': 0.6475, 'iangle': 80.3997, 'dt0': 0.0008, 'fdisc': 0.7398, 'hrim': 0.0056, 'ltd': 3.9664, 'absorb_edge': 1.677}  pinned []  G/BP/RP 884.2/84.1/84.0
+   edge_09    chi2   1061.53  pre-polish   1061.53  {'q': 0.7002, 'iangle': 80.1253, 'dt0': 0.0006, 'fdisc': 0.7323, 'hrim': 0.0083, 'ltd': 3.9757, 'absorb_edge': 2.2498}  pinned []  G/BP/RP 894.6/83.4/83.5
+   edge_07    chi2   1061.69  pre-polish   1061.69  {'q': 0.866, 'iangle': 77.829, 'dt0': 0.0012, 'fdisc': 0.7917, 'hrim': 0.0051, 'ltd': 3.9877, 'absorb_edge': 2.819}  pinned []  G/BP/RP 891.6/85.7/84.4
+   edge_02    chi2   1109.58  pre-polish   1109.89  {'q': 1.1144, 'iangle': 77.2499, 'dt0': 0.001, 'fdisc': 0.8781, 'hrim': 0.0061, 'ltd': 4.0114, 'absorb_edge': 1.126}  pinned []  G/BP/RP 939.6/85.6/84.4
+   edge_06    chi2   1150.35  pre-polish   1151.04  {'q': 1.2661, 'iangle': 76.4648, 'dt0': 0.0009, 'fdisc': 0.9257, 'hrim': 0.0049, 'ltd': 4.0159, 'absorb_edge': 2.0938}  pinned []  G/BP/RP 979.3/85.6/85.4
+
+q profile, disc without edge irradiation (best start at each fixed q):
+   q 0.45  chi2 1245.19  (starts: 1256.07, 1245.19, 1245.82)
+   q 0.55  chi2 1182.07  (starts: 1196.13, 1191.02, 1182.07)
+   q 0.65  chi2 1151.62  (starts: 1157.00, 1156.18, 1151.62)
+   q 0.70  chi2 1143.66  (starts: 1147.87, 1143.66, 1143.70, 1149.35)
+   q 0.75  chi2 1140.20  (starts: 1142.67, 1141.80, 1140.20, 1162.59)
+   q 0.78  chi2 1139.65  (starts: 1139.65)
+   q 0.80  chi2 1139.86  (starts: 1139.86, 1140.57, 1141.39, 1144.89)
+   q 0.82  chi2 1140.45  (starts: 1140.45)
+   q 0.85  chi2 1138.46  (starts: 1140.34, 1139.14, 1138.46, 1140.64, 1144.13)
+   q 0.88  chi2 1143.05  (starts: 1143.05)
+   q 0.90  chi2 1136.55  (starts: 1138.72, 1139.06, 1143.56, 1136.58, 1136.55)
+   q 0.93  chi2 1139.74  (starts: 1139.74)
+   q 0.95  chi2 1136.91  (starts: 1138.68, 1136.91, 1145.17, 1137.37, 1138.21)
+   q 1.00  chi2 1143.89  (starts: 1143.89, 1146.06)
+   q 1.05  chi2 1147.62  (starts: 1147.66, 1147.62, 1148.51, 1147.63, 1150.37)
+   q 1.10  chi2 1152.88  (starts: 1152.88)
+   q 1.15  chi2 1153.20  (starts: 1155.74, 1155.28, 1153.20, 1155.94)
+   q 1.30  chi2 1162.11  (starts: 1170.33, 1162.11, 1163.33)
+global minimum over all disc runs: chi2 1135.91
+   Delta chi2 < 1: q in [0.899, 0.950] among the evaluated points
+   Delta chi2 < 4: q in [0.776, 0.956] among the evaluated points

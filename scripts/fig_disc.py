@@ -16,7 +16,7 @@ import lcmodel as L, fitlib as F
 from lcurve_gpu import roche as _roche
 from matplotlib.collections import PolyCollection
 plt = st.plt
-fits = {r['name']: r for r in map(json.loads, open(HERE+'/data/disc_comparison_fits_ccd.jsonl'))}
+fits = {r['name']: r for r in map(json.loads, open(HERE+'/data/disc_comparison_fits_ccd_converged.jsonl'))}   # best of the multi-start runs of fit_disc_converge_ccd.py (2026-12-11)
 sys.path.insert(0, PATHS['joint_fit']); import ccdband
 L.use_coeffs('tlusty_50k', fn=PATHS['lcurve_coeffs']); S = L.System(); B = ccdband.CCDBand(sig_c=0.0035, beta=1.0); ph = np.linspace(0, 1, 501)
 MODELS = [('nodisc', 'No disk', st.C_A, (0, (4, 2))), ('disc', 'Disk', st.C_D, (0, (1, 1.2))), ('disc_edge', 'Disk + irradiated edge', st.BLACK, '-')]

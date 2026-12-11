@@ -1,0 +1,6 @@
+Gaia per-CCD G (block likelihood, sig_c 0.35 %) + transit-level BP/RP (N = 1026), coefficient set tlusty_50k (DR4 passbands), DR4 epoch times, rescaled Gaia errors.
+Best of the multi-start runs of fit_disc_converge_ccd.py / fit_disc_converge2_ccd.py (scripts/data/disc_converge_summary.txt); replaces the earlier chi2_disc_comparison_ccd.txt, whose opaque-disc fit (q 1.145, chi2 1152.2) was a local minimum.
+no disc (q, i, dt0 free)                   chi2  13582.5   G/BP/RP 12702.5/622.8/257.2   q 0.150  i 88.69  pinned ['q']
+opaque disc, no edge irradiation (6 free)  chi2   1135.9   G/BP/RP 952.8/93.6/89.5   q 0.899  i 79.30  pinned []
+disc with irradiated edge (7 free)         chi2   1033.9   G/BP/RP 862.6/86.9/84.5   q 0.619  i 79.58  pinned []
+opaque disc, no edge irradiation: q profile (fixed-q fits, best of 1-5 starts) gives Delta chi2 < 4 for q 0.776-0.956 among evaluated points; starts at the same q scatter by 1-5 in chi2.
