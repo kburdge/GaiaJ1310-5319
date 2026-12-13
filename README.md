@@ -67,7 +67,7 @@ All times are **BJD_TDB** (Barycentric Julian Date, Barycentric Dynamical Time).
 * Orbital phases in `exposure_times.csv` and `rv_table.csv` use the reference ephemeris
   T_ref = 2457900.023951431 BJD_TDB, P_ref = 2186.116742 s, with the quadratic O−C correction at the epoch of the
   spectra (`oc_s`, −68.2 s). Phase 0 is the deeper photometric minimum.
-* Adopted quadratic ephemeris (paper Eq. "ephem"): T_min(E) = T0 + P E + ½ P Ṗ E², with T0 = 2459211.870995(16) BJD_TDB,
+* Adopted quadratic ephemeris (paper Eq. "ephem"): T_min(E) = T0 + P E + ½ P Ṗ E², with T0 = 59211.370995(16) BMJD_TDB (= 2459211.870995 BJD_TDB, the convention of the files in data/timing),
   P = 2186.116348(14) s and Ṗ from `data/timing/oc_fits_adopted.txt`.
 
 ## File formats
